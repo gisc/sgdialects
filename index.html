@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SG Dialects: learn simple Chinese dialect phrases</title>
+<meta name="description" content="Interactive, voice-enabled simple phrases in Hokkien, Cantonese, Teochew and Hakka, inspired by The Straits Times feature on Singapore's fading Chinese dialects.">
+<style>
+:root{--ink:#1f2933;--mut:#5b6672;--bg:#fbf7f2;--card:#fff;--red:#b3262e;--line:#e6dfd6}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC","PingFang SC",sans-serif;color:var(--ink);background:var(--bg);overflow-wrap:anywhere}
+header{background:var(--red);color:#fff;padding:28px 16px 22px}.w{max-width:760px;margin:0 auto;padding:0 14px}header .w{padding:0}
+h1{margin:0 0 6px;font-size:1.7rem;line-height:1.2}header p{margin:0;opacity:.95}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:6px 10px}
+nav button{flex:1 0 auto;border:0;background:none;padding:10px 12px;font:inherit;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;cursor:pointer}
+nav button[aria-selected=true]{color:var(--red);border-color:var(--red)}
+section{display:none;padding:18px 0 50px}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:2px solid var(--lc,#888);color:var(--lc,#444);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-weight:600;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--lc,#444);color:#fff}
+[data-d=hokkien]{--lc:#995000;--lt:#fff5e7}[data-d=cantonese]{--lc:#125fa3;--lt:#eef5fc}[data-d=teochew]{--lc:#a72d73;--lt:#fff0f7}[data-d=hakka]{--lc:#71513b;--lt:#f7f1eb}[data-d=mandarin]{--lc:#a52a32;--lt:#fff2f2}
+.ph h3{margin:0}.ctx{color:var(--mut);font-size:.9rem;margin:2px 0 8px}
+.row{border-left:5px solid var(--lc);background:var(--lt);border-radius:8px;padding:8px 10px;margin:8px 0}
+.dn{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--lc)}
+.tx{font-size:1.35rem;font-weight:600}.rd{color:#333}.nt{font-size:.82rem;color:var(--mut)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;align-items:center}
+button.a{border:1px solid var(--lc);background:#fff;color:var(--lc);border-radius:8px;padding:7px 12px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+button.a:disabled{opacity:.45;cursor:not-allowed}
+.badge{font-size:.72rem;border-radius:6px;padding:1px 6px;background:#eee;color:#444}
+.res{font-size:.9rem;margin-top:4px}.ok{color:#146c2e}.no{color:#a33}
+.bar{height:26px;border-radius:6px;background:var(--red);color:#fff;font-weight:700;padding:2px 8px;margin:4px 0}
+button.big{background:var(--red);color:#fff;border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;width:100%;margin:6px 0;text-align:left}
+button.big.good{background:#146c2e}button.big.bad{background:#a33}button.big.plain{background:#fff;color:var(--ink);border:2px solid var(--line)}
+a{color:var(--red)}select{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line)}
+footer{font-size:.85rem;color:var(--mut);padding:0 0 40px}
+</style></head><body>
+<header><div class="w"><h1>SG Dialects 方言</h1><p>Learn simple Hokkien, Cantonese, Teochew and Hakka phrases. Listen, say it, test yourself.</p></div></header>
+<nav role="tablist" id="tabs"><button role="tab" data-t="learn" aria-selected="true">Learn</button><button role="tab" data-t="quiz" aria-selected="false">Quiz</button><button role="tab" data-t="why" aria-selected="false">Why it matters</button></nav>
+<div class="w">
+<section id="learn" class="on">
+<p>Pick the dialects you want to compare. Tap <b>Listen</b> to hear a phrase and <b>Say it</b> to practise out loud.</p>
+<div class="chips" id="chips" role="group" aria-label="Dialects"></div>
+<div id="voicenote" class="nt"></div>
+<div id="cards"></div>
+</section>
+<section id="quiz">
+<div class="card"><label>Dialect to practise <select id="qd"></select></label>
+<div class="btns"><span class="nt">Score: <b id="sc">0</b> / <b id="tot">0</b></span></div></div>
+<div class="card" id="qbox"></div>
+</section>
+<section id="why">
+<div class="card"><h3>Dialects at home are fading</h3>
+<p>Share of Chinese households in Singapore speaking a dialect as the main language, as reported in The Straits Times feature:</p>
+<div class="bar" style="width:59.5%">1980: 59.5%</div><div class="bar" style="width:24.7%;min-width:110px">2000: 24.7%</div><div class="bar" style="width:9.2%;min-width:100px">2020: 9.2%</div>
+<p>The Speak Mandarin Campaign began in 1979. Many grandparents still speak mainly a dialect, and a few simple phrases can help you talk with them.</p>
+<p><a href="https://www.straitstimes.com/multimedia/graphics/2026/11/singapore-chinese-dialects/index.html">Read the original feature, "More than just words: What Singapore's fading Chinese dialects hold", The Straits Times, 21 Nov 2026</a>.</p></div>
+<div class="card"><h3>Learn more</h3><ul>
+<li><a href="https://learndialect.sg/">LearnDialect.sg</a>: classes in Hokkien, Teochew and Cantonese.</li>
+<li><a href="https://omniglot.com/language/phrases/index.htm">Omniglot phrase pages</a>: the source for most phrases here.</li></ul></div>
+</section>
+<footer>
+<p><b>Please read:</b> This is an independent learning aid, not affiliated with The Straits Times. Phrases come from Omniglot and the Straits Times feature and have not been reviewed by Singapore native speakers. Romanisation systems differ and spoken Singapore usage can differ from the references, especially for Hokkien, Teochew and Hakka. Confidence labels show how well each entry is sourced.</p>
+<p><b>Voice:</b> Listen uses your device's built-in text-to-speech, which is available for Mandarin and Cantonese. Browsers have no Hokkien, Teochew or Hakka voices, so those show text and romanisation only; I will not read them in the wrong language. Say it uses your browser's speech recognition (Chrome or Safari, Mandarin and Cantonese only) and may send audio to your browser vendor.</p></footer>
+</div>
+<script>
+const DATA=[{"en": "Have you eaten yet?", "ctx": "The classic greeting at the dinner table. From the opening of the Straits Times feature.", "d": {"mandarin": {"t": "你吃饭了吗？", "r": "nǐ chīfàn le ma?", "c": "High", "n": "", "s": "https://omniglot.com/language/phrases/mandarin.php"}, "hokkien": {"t": "你食飽未？", "r": "Li jiak ba beh?", "c": "Medium", "n": "Romanisation as printed by The Straits Times. Characters are a common written form.", "s": "https://www.straitstimes.com/multimedia/graphics/2026/11/singapore-chinese-dialects/index.html"}, "cantonese": {"t": "你食咗飯未呀？", "r": "Nei sik zor fan mei ah?", "c": "Medium", "n": "Romanisation as printed by The Straits Times. Characters are a common written form.", "s": "https://www.straitstimes.com/multimedia/graphics/2026/11/singapore-chinese-dialects/index.html"}, "hakka": {"t": "你食飽麼？", "r": "Ngi sit bau mang?", "c": "Medium", "n": "Romanisation as printed by The Straits Times. Characters are a common written form.", "s": "https://www.straitstimes.com/multimedia/graphics/2026/11/singapore-chinese-dialects/index.html"}}}, {"en": "Hello", "ctx": "Start a friendly conversation.", "d": {"mandarin": {"t": "你好", "r": "nǐ hǎo", "c": "High", "n": "", "s": "https://omniglot.com/language/phrases/mandarin.php"}, "hokkien": {"t": "你好", "r": "lí-hó", "c": "Medium", "n": "Taiwanese Hokkien reference: wording and tones may differ in Singapore.", "s": "https://omniglot.com/language/phrases/taiwanese.php"}, "cantonese": {"t": "你好", "r": "néih hóu", "c": "High", "n": "", "s": "https://omniglot.com/language/phrases/cantonese.php"}, "teochew": {"t": "汝好", "r": "leu2 ho2", "c": "Medium", "n": "Romanisation follows the source. Tone numbers are not interchangeable between systems.", "s": "https://omniglot.com/language/phrases/teochew.htm"}, "hakka": {"t": "你好", "r": "ngi2 ho3", "c": "Medium", "n": "Source variety is not specified. Confirm with a Singapore Hakka/Khek speaker.", "s": "https://omniglot.com/language/phrases/hakka.php"}}}, {"en": "Good morning", "ctx": "Greet a neighbour or colleague.", "d": {"mandarin": {"t": "早安", "r": "zǎo'ān", "c": "High", "n": "", "s": "https://omniglot.com/language/phrases/mandarin.php"}, "hokkien": {"t": "𠢕早", "r": "gâu-chá", "c": "Medium", "n": "Taiwanese Hokkien reference: wording and tones may differ in Singapore.", "s": "https://omniglot.com/language/phrases/taiwanese.php"}, "cantonese": {"t": "早晨", "r": "jóusàhn", "c": "High", "n": "", "s": "https://omniglot.com/language/phrases/cantonese.php"}, "teochew": {"t": "早", "r": "ja2", "c": "Medium", "n": "Romanisation follows the source. Tone numbers are not interchangeable between systems.", "s": "https://omniglot.com/language/phrases/teochew.htm"}, "hakka": {"t": "安早", "r": "on1 zo3", "c": "Medium", "n": "Source variety is not specified. Confirm with a Singapore Hakka/Khek speaker.", "s": "https://omniglot.com/language/phrases/hakka.php"}}}, {"en": "How are you?", "ctx": "Check in with someone.", "d": {"mandarin": {"t": "你好吗？", "r": "nǐ hǎo ma", "c": "High", "n": "", "s": "https://omniglot.com/language/phrases/mandarin.php"}, "hokkien": {"t": "你好無？", "r": "lí hó-bò", "c": "Medium", "n": "Taiwanese Hokkien reference: wording and tones may differ in Singapore.", "s": "https://omniglot.com/language/phrases/taiwanese.php"}, "cantonese": {"t": "點呀？", "r": "dím a · casual", "c": "High", "n": "", "s": "https://omniglot.com/language/phrases/cantonese.php"}, "teochew": {"t": "汝好吗？", "r": "leu2 ho2 ma1", "c": "Medium", "n": "Romanisation follows the source. Tone numbers are not interchangeable between systems.", "s": "https://omniglot.com/language/phrases/teochew.htm"}, "hakka": {"t": "你好冇？", "r": "ngi2 ho3 mo?", "c": "Medium", "n": "Source variety is not specified. Confirm with a Singapore Hakka/Khek speaker.", "s": "https://omniglot.com/language/phrases/hakka.php"}}}, {"en": "Thank you", "ctx": "Show appreciation.", "d": {"mandarin": {"t": "谢谢", "r": "xièxie", "c": "High", "n": "", "s": "https://omniglot.com/language/phrases/mandarin.php"}, "hokkien": {"t": "感谢", "r": "kám-siā", "c": "Medium", "n": "Singapore source; reading for thanks/reply uses the comparative Hokkien reference.", "s": "https://www.learndialect.sg/hokkien-common-words-useful-phrases/"}, "cantonese": {"t": "唔該 / 多謝", "r": "m̀hgòi · for a service / dòjeh · for a gift", "c": "High", "n": "", "s": "https://omniglot.com/language/phrases/cantonese.php"}, "teochew": {"t": "感谢", "r": "Gam sia · common Singapore form", "c": "High", "n": "Singapore source, informal reading aid without tone marks.", "s": "https://www.learndialect.sg/teochew-how-do-you-say-thank-you/"}, "hakka": {"t": "多謝", "r": "do1 sia5", "c": "Medium", "n": "Source variety is not specified. Confirm with a Singapore Hakka/Khek speaker.", "s": "https://omniglot.com/language/phrases/hakka.php"}}}, {"en": "You're welcome", "ctx": "Reply to thanks, not a greeting.", "d": {"mandarin": {"t": "不客气", "r": "bú kèqi", "c": "High", "n": "", "s": "https://omniglot.com/language/phrases/mandarin.php"}, "hokkien": {"t": "免客氣", "r": "bián kheh-khì", "c": "Medium", "n": "Singapore source; reading for thanks/reply uses the comparative Hokkien reference.", "s": "https://www.learndialect.sg/hokkien-common-words-useful-phrases/"}, "cantonese": {"t": "唔駛客氣", "r": "m̀hsái haakhei", "c": "High", "n": "", "s": "https://omniglot.com/language/phrases/cantonese.php"}, "teochew": {"t": "免客气", "r": "Miang kek ki", "c": "High", "n": "Singapore source, informal reading aid without tone marks.", "s": "https://www.learndialect.sg/teochew-how-do-you-say-thank-you/"}, "hakka": {"t": "唔駛客氣", "r": "m1 sii3 hak7 hi5", "c": "Medium", "n": "Source variety is not specified. Confirm with a Singapore Hakka/Khek speaker.", "s": "https://omniglot.com/language/phrases/hakka.php"}}}, {"en": "Sorry", "ctx": "Apologise for a mistake.", "d": {"mandarin": {"t": "对不起", "r": "duìbùqǐ", "c": "High", "n": "", "s": "https://omniglot.com/language/phrases/mandarin.php"}, "hokkien": {"t": "对唔住", "r": "Dui mm zu · stronger apology", "c": "Medium", "n": "Singapore source; reading for thanks/reply uses the comparative Hokkien reference.", "s": "https://www.learndialect.sg/hokkien-how-do-you-say-sorry/"}, "cantonese": {"t": "對唔住", "r": "deuim̀hjyuh", "c": "High", "n": "", "s": "https://omniglot.com/language/phrases/cantonese.php"}, "teochew": {"t": "对唔住", "r": "Dui mm zu · stronger apology", "c": "High", "n": "Singapore source, informal reading aid without tone marks.", "s": "https://www.learndialect.sg/teochew-how-do-you-say-sorry/"}, "hakka": {"t": "失禮", "r": "siit7 li1", "c": "Medium", "n": "Source variety is not specified. Confirm with a Singapore Hakka/Khek speaker.", "s": "https://omniglot.com/language/phrases/hakka.php"}}}, {"en": "Excuse me", "ctx": "Get attention or politely interrupt. Context changes the wording.", "d": {"mandarin": {"t": "请问", "r": "qǐngwén · \"May I ask?\"", "c": "High", "n": "", "s": "https://omniglot.com/language/phrases/mandarin.php"}, "hokkien": {"t": "歹势", "r": "Pai seh · embarrassment / polite prelude", "c": "Medium", "n": "Singapore source; reading for thanks/reply uses the comparative Hokkien reference.", "s": "https://www.learndialect.sg/hokkien-how-do-you-say-sorry/"}, "cantonese": {"t": "請問", "r": "chéngmahn · to ask a question", "c": "High", "n": "", "s": "https://omniglot.com/language/phrases/cantonese.php"}, "teochew": {"t": "孬意思", "r": "Mor yi seir · embarrassment / polite prelude", "c": "High", "n": "Singapore source, informal reading aid without tone marks.", "s": "https://www.learndialect.sg/teochew-how-do-you-say-sorry/"}, "hakka": {"t": "請問", "r": "ts'iang3 mun5 · \"May I ask?\"", "c": "Medium", "n": "Source variety is not specified. Confirm with a Singapore Hakka/Khek speaker.", "s": "https://omniglot.com/language/phrases/hakka.php"}}}, {"en": "How much is this?", "ctx": "Ask the price before buying.", "d": {"mandarin": {"t": "这个多少钱？", "r": "zhège duōshǎo qián?", "c": "High", "n": "", "s": "https://omniglot.com/language/phrases/mandarin.php"}, "hokkien": {"t": "偌濟錢？", "r": "lōa-chē chîⁿ? · \"How much money?\"", "c": "Medium", "n": "Taiwanese Hokkien reference: wording and tones may differ in Singapore.", "s": "https://omniglot.com/language/phrases/taiwanese.php"}, "cantonese": {"t": "呢個幾多錢呀？", "r": "Nīgo géidō chín a?", "c": "High", "n": "", "s": "https://omniglot.com/language/phrases/cantonese.php"}, "teochew": {"t": "几箍？", "r": "gui2 kou1 · \"How many dollars?\"", "c": "Medium", "n": "Romanisation follows the source. Tone numbers are not interchangeable between systems.", "s": "https://omniglot.com/language/phrases/teochew.htm"}, "hakka": {"t": "這個幾多錢？", "r": "ia ke ki3 to1 ts'ien2?", "c": "Medium", "n": "Source variety is not specified. Confirm with a Singapore Hakka/Khek speaker.", "s": "https://omniglot.com/language/phrases/hakka.php"}}}, {"en": "Goodbye", "ctx": "Leave on a friendly note.", "d": {"mandarin": {"t": "再见", "r": "zàijiàn", "c": "High", "n": "", "s": "https://omniglot.com/language/phrases/mandarin.php"}, "hokkien": {"t": "再見", "r": "chài-kiàn", "c": "Medium", "n": "Taiwanese Hokkien reference: wording and tones may differ in Singapore.", "s": "https://omniglot.com/language/phrases/taiwanese.php"}, "cantonese": {"t": "再見", "r": "joigin", "c": "High", "n": "", "s": "https://omniglot.com/language/phrases/cantonese.php"}, "teochew": {"t": "拜拜", "r": "bai3 bai3", "c": "Medium", "n": "Romanisation follows the source. Tone numbers are not interchangeable between systems.", "s": "https://omniglot.com/language/phrases/teochew.htm"}, "hakka": {"t": "再見", "r": "tsai5 gien5", "c": "Medium", "n": "Source variety is not specified. Confirm with a Singapore Hakka/Khek speaker.", "s": "https://omniglot.com/language/phrases/hakka.php"}}}, {"en": "Happy birthday", "ctx": "Celebrate someone in your family, workplace or neighbourhood.", "d": {"mandarin": {"t": "生日快乐", "r": "shēngrì kuàilè", "c": "High", "n": "", "s": "https://omniglot.com/language/phrases/mandarin.php"}, "hokkien": {"t": "生日快樂", "r": "seng-ji̍t khòai-lo̍k", "c": "Medium", "n": "Taiwanese Hokkien reference: wording and tones may differ in Singapore.", "s": "https://omniglot.com/language/phrases/taiwanese.php"}, "cantonese": {"t": "生日快樂", "r": "sàangyaht faailohk", "c": "High", "n": "", "s": "https://omniglot.com/language/phrases/cantonese.php"}, "teochew": {"t": "生日快乐", "r": "Source gives the written form; pronunciation is not supplied here.", "c": "Low", "n": "Written translation sourced; pronunciation intentionally withheld pending speaker review.", "s": "https://www.learndialect.sg/teochew-common-words-useful-phrases/"}, "hakka": {"t": "生日快樂", "r": "sang1 ngit7 kuai5 lok8", "c": "Medium", "n": "Source variety is not specified. Confirm with a Singapore Hakka/Khek speaker.", "s": "https://omniglot.com/language/phrases/hakka.php"}}}];
+const NAMES={hokkien:'Hokkien 福建话',cantonese:'Cantonese 廣東話',teochew:'Teochew 潮州话',hakka:'Hakka 客家話',mandarin:'Mandarin 中文 (reference)'};
+const LANG={cantonese:'zh-HK',mandarin:'zh-CN'};
+const ORDER=['hokkien','cantonese','teochew','hakka','mandarin'];
+let sel=new Set(['hokkien','cantonese']);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let voices=[];function loadV(){voices=speechSynthesis?speechSynthesis.getVoices():[]}
+if('speechSynthesis' in window){loadV();speechSynthesis.onvoiceschanged=loadV}
+function voiceFor(k){const l=LANG[k];if(!l||!voices.length)return null;const base=l.toLowerCase();
+ let v=voices.find(v=>v.lang.replace('_','-').toLowerCase()===base);
+ if(!v&&k==='cantonese')v=voices.find(v=>/yue|zh-hk|cantonese|粵|粤/i.test(v.lang+v.name));
+ if(!v&&k==='mandarin')v=voices.find(v=>/^zh[-_](cn|tw)/i.test(v.lang)||/^cmn/i.test(v.lang));
+ return v||null}
+function canSpeak(k){return 'speechSynthesis' in window&&LANG[k]&&(!!voiceFor(k)||voices.length===0)}
+function speak(k,t){const u=new SpeechSynthesisUtterance(t);const v=voiceFor(k);if(v){u.voice=v;u.lang=v.lang}else u.lang=LANG[k];u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const norm=s=>s.replace(/[\s，。？！,.?!、]/g,'');
+function sim(a,b){a=norm(a);b=norm(b);if(!a||!b)return 0;const A=new Set(a),B=new Set(b);let n=0;A.forEach(c=>{if(B.has(c))n++});return n/Math.max(A.size,B.size)}
+function listen(k,target,out){if(!SR){out.textContent='Speech recognition is not supported in this browser. Try Chrome or Safari.';return}
+ const r=new SR();r.lang=LANG[k];r.maxAlternatives=3;out.textContent='Listening...';
+ r.onresult=e=>{let best='',bs=-1;for(const a of e.results[0]){const s=sim(a.transcript,target);if(s>bs){bs=s;best=a.transcript}}
+  const good=bs>=.7;out.className='res '+(good?'ok':'no');out.textContent=(good?'Nice! ':'Close, try again. ')+'Heard: '+best};
+ r.onerror=e=>{out.className='res no';out.textContent='Could not listen ('+e.error+'). Check microphone permission.'};
+ try{r.start()}catch(x){}}
+function chips(){const c=$('#chips');c.innerHTML='';ORDER.forEach(k=>{const b=document.createElement('button');b.className='chip';b.dataset.d=k;b.textContent=NAMES[k];b.setAttribute('aria-pressed',sel.has(k));
+ b.onclick=()=>{sel.has(k)?sel.delete(k):sel.add(k);if(!sel.size)sel.add(k);chips();cards()};c.appendChild(b)})}
+function cards(){const box=$('#cards');box.innerHTML='';
+ DATA.forEach((p,i)=>{const el=document.createElement('div');el.className='card ph';let h=`<h3>${esc(p.en)}</h3><div class="ctx">${esc(p.ctx)}</div>`;
+  ORDER.filter(k=>sel.has(k)&&p.d[k]).forEach(k=>{const c=p.d[k];const sp=canSpeak(k),sr=!!LANG[k];
+   h+=`<div class="row" data-d="${k}"><div class="dn">${NAMES[k]} <span class="badge">${esc(c.c)} confidence</span></div>
+   <div class="tx">${esc(c.t)}</div><div class="rd">${esc(c.r)}</div>${c.n?`<div class="nt">${esc(c.n)}</div>`:''}
+   <div class="btns"><button class="a" data-act="l" data-i="${i}" data-k="${k}" ${sp?'':'disabled'}>🔊 Listen</button>
+   <button class="a" data-act="s" data-i="${i}" data-k="${k}" ${sr?'':'disabled'}>🎤 Say it</button>
+   ${sp?'':'<span class="nt">'+(LANG[k]?'No voice on this device':'No built-in voice for this dialect')+'</span>'}
+   <a class="nt" href="${esc(c.s)}">source</a></div><div class="res" id="r${i}${k}"></div></div>`});
+  el.innerHTML=h;box.appendChild(el)})}
+$('#cards').onclick=e=>{const b=e.target.closest('button[data-act]');if(!b)return;const p=DATA[b.dataset.i],k=b.dataset.k,c=p.d[k];
+ if(b.dataset.act==='l')speak(k,c.t);else listen(k,c.t,document.getElementById('r'+b.dataset.i+k))};
+function vn(){const el=$('#voicenote');if(!('speechSynthesis' in window)){el.textContent='This browser has no text-to-speech, so Listen is off.'}else{
+ const m=[];['cantonese','mandarin'].forEach(k=>{if(!voiceFor(k))m.push(k)});el.textContent=m.length?'No '+m.join(' or ')+' voice found on this device yet. Install a Chinese voice in your device settings to enable Listen.':''}}
+setTimeout(()=>{loadV();vn();cards()},600);
+// tabs
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));if(b.dataset.t==='quiz')quiz()});
+// quiz
+const qd=$('#qd');['hokkien','cantonese','teochew','hakka','mandarin'].forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=NAMES[k];qd.appendChild(o)});qd.onchange=()=>{score=0;total=0;quiz()};
+let score=0,total=0;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function quiz(){const k=qd.value;const items=DATA.filter(p=>p.d[k]);const q=items[Math.floor(Math.random()*items.length)];
+ const opts=shuffle([q,...shuffle(items.filter(x=>x!==q)).slice(0,3)]);$('#sc').textContent=score;$('#tot').textContent=total;
+ const box=$('#qbox');box.dataset.d=k;box.innerHTML=`<div class="dn" style="color:var(--lc)">${NAMES[k]}</div><div class="tx">${esc(q.d[k].t)}</div><div class="rd">${esc(q.d[k].r)}</div>
+ <div class="btns">${canSpeak(k)?'<button class="a" id="qh">🔊 Hear it</button>':''}</div><p><b>What does it mean?</b></p><div id="qo"></div><div id="qf" class="res"></div>`;
+ if($('#qh'))$('#qh').onclick=()=>speak(k,q.d[k].t);
+ opts.forEach(o=>{const b=document.createElement('button');b.className='big plain';b.textContent=o.en;b.onclick=()=>{if(b.dataset.done)return;total++;const ok=o===q;if(ok)score++;
+  document.querySelectorAll('#qo button').forEach(x=>{x.dataset.done=1;if(x.textContent===q.en)x.className='big good';});if(!ok)b.className='big bad';
+  $('#sc').textContent=score;$('#tot').textContent=total;$('#qf').innerHTML=(ok?'<span class="ok">Correct!</span>':'<span class="no">Not quite.</span>')+' <button class="a" id="nx">Next</button>';$('#nx').onclick=quiz};$('#qo').appendChild(b)})}
+chips();cards();vn();
+</script></body></html>
